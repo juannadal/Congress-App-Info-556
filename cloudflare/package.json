@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "deploy": "wrangler deploy",
-    "tail": "wrangler tail"
+    "tail": "wrangler tail",
+    "test": "node --test test/turnstile.test.js"
   },
   "dependencies": {
     "@cloudflare/containers": "^0.1.0"
