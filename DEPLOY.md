@@ -67,6 +67,33 @@ Cloudflare dashboard > **Workers & Pages** > `congress-search` > **Settings** > 
 **Custom domain**, and enter for example `congress.yourdomain.com` (the domain must already be on your Cloudflare
 account). Cloudflare creates the DNS record and certificate itself.
 
+## 6. Keep bots out with Turnstile (optional, recommended for a public site)
+
+Without a check, anyone (and any script) can open the site, which wakes the container and can spend the paid
+Claude/Grok calls. `cloudflare/src/turnstile.js` adds Cloudflare Turnstile in the Worker, in front of the app: a
+visitor sees a short "are you a person?" page once, then gets a 12-hour pass cookie; scripts get a 403. Blocked
+requests never reach the container. The check is off until both keys below are set, so deploying the code first is safe.
+
+1. Cloudflare dashboard > **Turnstile** > **Add widget**. Name `Congress search`, hostname `congress.juannadal.com`
+   (the same address as `TURNSTILE_HOSTNAMES` in `cloudflare/wrangler.jsonc`; change both if you use another
+   domain), mode **Managed**. Save the **secret key** in a password manager; never paste it into a chat or a file
+   in the repo. The **site key** is public.
+2. From `cloudflare/`:
+
+       npx wrangler deploy
+       npx wrangler secret put TURNSTILE_SITE_KEY      # paste the site key
+       npx wrangler secret put TURNSTILE_SECRET_KEY    # paste the secret key
+
+   With the secret in 1Password, this form refuses to save an empty key if 1Password is locked:
+
+       k=$(op read "op://Claude/Congress Turnstile/credential") && [ -n "$k" ] && echo "key length: ${#k}" && printf %s "$k" | npx wrangler secret put TURNSTILE_SECRET_KEY; unset k
+
+3. Check: `npx wrangler secret list` shows both names, and the site in a private window shows "Checking that you
+   are a person" before the app. `secret put` says "Success" even for an empty paste, so the private-window test is
+   the real check.
+
+To switch the check off: `npx wrangler secret delete TURNSTILE_SECRET_KEY`. Tests: `npm test` in `cloudflare/` (11 tests, no keys needed).
+
 ## Updating the site
 
 After changing the app, run `npx wrangler deploy` again from `cloudflare/`. Docker reuses the cached layers, so only

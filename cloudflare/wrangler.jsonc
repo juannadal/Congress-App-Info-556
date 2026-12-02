@@ -7,6 +7,8 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
+  // The bot check (src/turnstile.js) accepts Turnstile tokens made only on these addresses (comma-separated).
+  "vars": { "TURNSTILE_HOSTNAMES": "congress.juannadal.com" },
   "containers": [
     {
       "class_name": "CongressApp",
