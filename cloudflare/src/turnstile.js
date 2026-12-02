@@ -139,9 +139,11 @@ export function allowedHostnames(env) {
 }
 
 // Where to send the visitor after the check. Only a path on this same site is allowed ("/..." but not "//..." or
-// "/\..."), so the check page can't be used to bounce people to another website.
+// "/\..."), so the check page can't be used to bounce people to another website. Control characters (tab, newline)
+// are refused first: browsers delete them from a URL, so "/<tab>/evil.com" would turn into "//evil.com" after the check.
 export function safeNext(value) {
   const v = String(value || '');
+  if (/[\x00-\x1f\x7f]/.test(v)) return '/';
   if (!v.startsWith('/') || v.startsWith('//') || v.startsWith('/\\') || v.startsWith(CHECK_PATH)) return '/';
   return v;
 }

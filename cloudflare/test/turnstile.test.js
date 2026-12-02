@@ -61,6 +61,6 @@ test('expired or forged pass is refused', async () => {
   assert.equal(await validPass(fresh, 'secret'), false);
 });
 test('next must stay on this site', () => {
-  for (const v of ['https://evil.com', '//evil.com', '/\\evil.com', '', null, CHECK_PATH]) assert.equal(safeNext(v), '/');
+  for (const v of ['https://evil.com', '//evil.com', '/\\evil.com', '/\t/evil.com', '/\n/evil.com', '', null, CHECK_PATH]) assert.equal(safeNext(v), '/');
   assert.equal(safeNext('/a?b=1'), '/a?b=1');
 });
