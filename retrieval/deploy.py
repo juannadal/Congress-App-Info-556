@@ -96,9 +96,9 @@ class LimitReached(RuntimeError):
     pass
 
 
-# Public name of the app. GitHub repository names cannot contain spaces, so the repo slug is
-# Congress-App-Info-556; this string is what the site and the README show.
-APP_NAME = "Congress App Info 556"
+# Public name of the app, shown on the site and in the README. The GitHub repo slug
+# (Congress-App-Info-556) is the old name and is unchanged.
+APP_NAME = "119th Congress Member Search"
 
 LIMIT_MESSAGE = ("The free demo limit for AI features has been reached. Questions that were already answered "
                  "still show their AI results, and BM25, dense, and hybrid search are unlimited.")
