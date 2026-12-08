@@ -177,7 +177,7 @@ function checkPage(siteKey, next, message = '', status = 200) {
 </head>
 <body>
 <main>
-  <h1>Congress biography search</h1>
+  <h1>119th Congress Member Search</h1>
   <p>Checking that you are a person, not a bot. This usually takes a second.</p>
   ${message ? `<p class="error" role="alert">${escapeHtml(message)}</p>` : ''}
   <form id="check" method="POST" action="${CHECK_PATH}">

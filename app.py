@@ -78,7 +78,7 @@ with st.sidebar:
 
 # Page heading and how many members and passages can be searched.
 st.title(APP_NAME)
-st.caption(f"Search the 119th Congress: {passages['bioguide_id'].nunique()} members, "
+st.caption(f"{passages['bioguide_id'].nunique()} members, "
            f"{len(passages):,} Wikipedia passages. Each method's top results are shown side by side.")
 
 # Search box. Nothing runs until Search is pressed.

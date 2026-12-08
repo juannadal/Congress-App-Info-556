@@ -1,4 +1,4 @@
-# Congress App Info 556
+# 119th Congress Member Search
 
 Search over biographies of the 119th Congress. Class project for INFO/ISTA 456/556 (Text Retrieval and Web Search), University of Arizona, Fall 2026.
 
